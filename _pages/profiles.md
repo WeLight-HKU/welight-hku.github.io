@@ -252,7 +252,7 @@ profiles:
     category: Visitor/RA
     image_circular: false # crops the image to make it circular
     more_info: >
-      <a href="https://www.linkedin.com/in/麒瑜-黄-28661b445" style="font-size: larger; font-weight: bold;">Qiyu Huang</a><br>
+      <a href="www.linkedin.com/in/qiyuhuang" style="font-size: larger; font-weight: bold;">Qiyu Huang</a><br>
       Visiting Student<br>
       3D Reconstruction, Computer Vision<br>
       3230103612@zju.edu.cn
