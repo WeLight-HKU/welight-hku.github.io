@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 200" width="400" height="200">
+  <rect width="400" height="200" fill="#f3eff9"/>
+  <text x="200" y="100" text-anchor="middle" dominant-baseline="central"
+        font-family="Arial, sans-serif" font-size="32" font-weight="600" fill="#461889">TBD</text>
+</svg>
