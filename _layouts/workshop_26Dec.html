@@ -282,6 +282,21 @@ layout: custom
       float: left;
     }
 
+    .speaker-photo.hong-hua-portrait {
+      height: 12.5rem;
+      object-position: center;
+    }
+
+    .speaker-photo.haofeng-hu-portrait {
+      object-position: center top;
+    }
+
+    @media (min-width: 768px) {
+      .hong-hua-portrait+.speaker-content {
+        display: flow-root;
+      }
+    }
+
     @media screen and (min-width: 1271px) and (max-width: 1533px) {
 
       .speaker-profile {
@@ -429,15 +444,32 @@ layout: custom
       display: flex;
       justify-content: center;
       align-items: center;
-      gap: 20px;
-      /* padding: 20px 0;  */
+      gap: clamp(10px, 2vw, 24px);
       margin-top: 1rem;
-      flex-wrap: wrap
+      flex-wrap: wrap;
+    }
+
+    .logos-container a {
+      flex: 0 1 7rem;
+      min-width: 0;
+    }
+
+    @media (min-width: 700px) {
+      .logos-container {
+        flex-wrap: nowrap;
+      }
+    }
+
+    @media (max-width: 699px) {
+      .logos-container a {
+        flex-basis: min(6rem, 21%);
+      }
     }
 
     .logos-container img {
-      max-height: min(7rem, 18vw);
-      width: auto;
+      width: 100%;
+      aspect-ratio: 1;
+      object-fit: contain;
       transition: transform 0.3s ease;
     }
 
@@ -669,7 +701,7 @@ layout: custom
     <div class="bg-gray-200 p-5 mb-5 conference-background">
       <div class="text-container">
         <h3 class="text-3xl font-bold mb-2 textareahead">Let there be light</h3>
-        <p class="mb-2 textarea">17 December, 2026, 13:00 - 15:15</p>
+        <p class="mb-2 textarea">17 December, 2026, 13:00 - 15:30 (HKT)</p>
         <p class="mb-2 textarea">Inno Wing Two, G/F, Run Run Shaw Building, The University of Hong Kong</p>
         <a href="https://www.google.com/maps/search/?api=1&query=Run+Run+Shaw+Building%2C+The+University+of+Hong+Kong"
           class="mb-2 nav-link" target="_blank">Navigate Here</a>
@@ -742,17 +774,19 @@ layout: custom
 
     <script>
       const sessions = [
-        { title: "Thursday, 17 December", speaker: "MC: Evan Yifan Peng, The University of Hong Kong", showTime: false },
+        { title: "Thursday, 17 December (HKT)", speaker: "MC: Prof. Yifan (Evan) Peng, The University of Hong Kong", showTime: false },
         { title: "Check-in", duration: 15, showTime: true },
-        { title: "Opening Remarks", duration: 5, speaker: "Evan Yifan Peng, The University of Hong Kong", showTime: true },
-        { title: "Quest for High-performance XR Displays: Toward Greater Comfort and Efficiency", duration: 25, speaker: "Hong Hua, The University of Arizona", showTime: true },
-        { title: "Computer-Generated Holography Techniques for Three-Dimensional Display", duration: 15, speaker: "Liangcai Cao, Tsinghua University", showTime: true },
-        { title: "Super-Resolution Fluorescence Polarization and Anisotropy Structured Illumination Microscopy", duration: 15, speaker: "Peng Xi, Peking University", showTime: true },
+        { title: "Session 1", showTime: false },
+        { title: "Opening Remarks", duration: 5, speaker: "Prof. Yifan (Evan) Peng, The University of Hong Kong", showTime: true },
+        { title: "Quest for High-performance XR Displays: Toward Greater Comfort and Efficiency", duration: 25, speaker: "Keynote: Hong Hua, The University of Arizona", showTime: true },
+        { title: "Super-Resolution Fluorescence Polarization and Anisotropy Structured Illumination Microscopy", duration: 15, speaker: "Invited Talk: Peng Xi, Peking University", showTime: true },
+        { title: "Computer-Generated Holography Techniques for Three-Dimensional Display", duration: 15, speaker: "Invited Talk: Liangcai Cao, Tsinghua University", showTime: true },
         { title: "Tea Break", duration: 15, showTime: true },
-        { title: "Invited Talk — TBD", duration: 15, speaker: "Gun-Yeal Lee, KAIST", showTime: true },
-        { title: "Invited Talk — TBD", duration: 10, speaker: "Haofeng Hu, Tianjin University", showTime: true },
-        { title: "Invited Talk — TBD", duration: 10, speaker: "TBD", showTime: true },
-        { title: "Panel Discussion and Audience Q&A", duration: 20, showTime: true },
+        { title: "Session 2", showTime: false },
+        { title: "Nanophotonics and AI for Next Generation Display, Imaging, and Computing Systems", duration: 15, speaker: "Invited Talk: Gun-Yeal Lee, KAIST", showTime: true },
+        { title: "Polarimetric Underwater Imaging and Its Applications", duration: 10, speaker: "Invited Talk: Haofeng Hu, Tianjin University", showTime: true },
+        { title: "Lab Pitch", duration: 10, speaker: "Computational Imaging &amp; Mixed Representation Laboratory", showTime: true },
+        { title: "Panel Discussion and Audience Q&A", duration: 35, speaker: "All speakers and guests: Prof. David J. Brady, Prof. Nicholas X. Fang, Prof. Kaiwei Wang, Prof. Puxiang Lai", showTime: true },
         { title: "Closing Remarks", duration: 5, speaker: "TBD", showTime: true },
       ];
 
@@ -842,11 +876,40 @@ layout: custom
     <section id="Guests">
       <h2 class="text-4xl font-bold mb-5">Guests</h2>
       <div class="speaker-container">
-        <div class="speaker-profile">
+        <div class="speaker-profile" style="width: 100%">
           <div class="speaker-content">
-            <h2 class="speaker-name">TBD</h2>
-            <h3 class="speaker-title">TBD</h3>
-            <p class="speaker-abstract">TBD</p>
+            <h2 class="speaker-name">Prof. David J. Brady</h2>
+            <h3 class="speaker-title">The University of Hong Kong</h3>
+            <p class="speaker-abstract">
+              TBD
+            </p>
+          </div>
+        </div>
+        <div class="speaker-profile" style="width: 100%">
+          <div class="speaker-content">
+            <h2 class="speaker-name">Prof. Nicholas X. Fang</h2>
+            <h3 class="speaker-title">The University of Hong Kong</h3>
+            <p class="speaker-abstract">
+              TBD
+            </p>
+          </div>
+        </div>
+        <div class="speaker-profile" style="width: 100%">
+          <div class="speaker-content">
+            <h2 class="speaker-name">Prof. Kaiwei Wang</h2>
+            <h3 class="speaker-title">Zhejiang University</h3>
+            <p class="speaker-abstract">
+              TBD
+            </p>
+          </div>
+        </div>
+        <div class="speaker-profile" style="width: 100%">
+          <div class="speaker-content">
+            <h2 class="speaker-name">Prof. Puxiang Lai</h2>
+            <h3 class="speaker-title">The Hong Kong Polytechnic University</h3>
+            <p class="speaker-abstract">
+              TBD
+            </p>
           </div>
         </div>
       </div>
@@ -856,57 +919,90 @@ layout: custom
       <h2 class="text-4xl font-bold mb-5">Speakers</h2>
       <div class="speaker-container">
         <div class="speaker-profile" style="width: 100%">
-          <img class="speaker-photo" style="aspect-ratio: 1" src="/assets/img/events/tbd.svg" alt="TBD" loading="lazy"
-            decoding="async">
+          <img class="speaker-photo hong-hua-portrait" src="/assets/img/events/workshop_26Dec/speakers/hong-hua.webp"
+            alt="Hong Hua" loading="lazy" decoding="async">
           <div class="speaker-content">
             <h2 class="speaker-name">Hong Hua</h2>
             <h3 class="speaker-title">The University of Arizona</h3>
-            <p class="speaker-abstract">TBD</p>
+            <p class="speaker-abstract">
+              Dr. Hong Hua, Fellow of NAI (National Academy of Inventors), SPIE and OPTICA, is currently the
+              Jean M. Bennett OPTICA endowed Chair Professor with the James C. Wyant College of Optical
+              Sciences (OSC), The University of Arizona. She has over 25 years of experience in designing
+              and developing wearable display technologies for virtual reality and augmented reality
+              applications as well as microscopic and endoscopic imaging systems for medicine. She is the
+              recipient of many awards and honors, including the most recent recognitions as the 2024
+              American Innovator Award by Bayh-Dole Coalition, as the 2024 Inventor of the Year by
+              University of Arizona, and as a member of the IEEE VGTC VR Academy inducted in 2023. Dr. Hua
+              has published over 300 technical papers and holds 60+ issued US patents and 90+ foreign
+              patents in her specialty fields and delivered numerous keynote addresses and invited talks at
+              major conferences and events worldwide.
+            </p>
           </div>
         </div>
         <div class="speaker-profile" style="width: 100%">
-          <img class="speaker-photo" style="aspect-ratio: 1" src="/assets/img/events/tbd.svg" alt="TBD" loading="lazy"
-            decoding="async">
-          <div class="speaker-content">
-            <h2 class="speaker-name">Liangcai Cao</h2>
-            <h3 class="speaker-title">Tsinghua University</h3>
-            <p class="speaker-abstract">TBD</p>
-          </div>
-        </div>
-        <div class="speaker-profile" style="width: 100%">
-          <img class="speaker-photo" style="aspect-ratio: 1" src="/assets/img/events/tbd.svg" alt="TBD" loading="lazy"
-            decoding="async">
+          <img class="speaker-photo" src="/assets/img/events/workshop_26Dec/speakers/peng-xi.jpg" alt="Peng Xi"
+            loading="lazy" decoding="async">
           <div class="speaker-content">
             <h2 class="speaker-name">Peng Xi</h2>
             <h3 class="speaker-title">Peking University</h3>
-            <p class="speaker-abstract">TBD</p>
+            <p class="speaker-abstract">
+              Dr. Peng Xi is a Boya distinguished professor at College of Future Technology, Peking
+              University, China. His research interest is on the development of optical super-resolution
+              microscopy techniques. He has been awarded the National Distinguished Young Scholar. He is the
+              Chief scientist of the Key Research and Development Plan of the Ministry of Science and
+              Technology. He is a Fellow of the IAAM and OPTICA. With over 120 publications in prestigious
+              journals such as Nature, Nature Photonics, and Nature Methods, his work has garnered more than
+              10,000 citations.
+            </p>
           </div>
         </div>
         <div class="speaker-profile" style="width: 100%">
-          <img class="speaker-photo" style="aspect-ratio: 1" src="/assets/img/events/tbd.svg" alt="TBD" loading="lazy"
-            decoding="async">
+          <img class="speaker-photo" src="/assets/img/events/workshop_26Dec/speakers/liangcai-cao.jpg"
+            alt="Liangcai Cao" loading="lazy" decoding="async">
+          <div class="speaker-content">
+            <h2 class="speaker-name">Liangcai Cao</h2>
+            <h3 class="speaker-title">Tsinghua University</h3>
+            <p class="speaker-abstract">
+              Dr. Liangcai Cao received his BS/MS and PhD degrees from Harbin Institute of Technology and
+              Tsinghua University, in 1999/2001 and 2005, respectively. Then he became an assistant
+              professor at the Department of Precision Instruments, Tsinghua University. He is now tenured
+              professor at Tsinghua University. He was a visiting scholar at UC Santa Cruz and MIT in 2009
+              and 2014, respectively. His research interests are holographic imaging and holographic
+              display. He is a Fellow of the Optica and the SPIE.
+            </p>
+          </div>
+        </div>
+        <div class="speaker-profile" style="width: 100%">
+          <img class="speaker-photo" src="/assets/img/events/workshop_26Dec/speakers/gun-yeal-lee.jpeg"
+            alt="Gun-Yeal Lee" loading="lazy" decoding="async">
           <div class="speaker-content">
             <h2 class="speaker-name">Gun-Yeal Lee</h2>
-            <h3 class="speaker-title">KAIST</h3>
-            <p class="speaker-abstract">TBD</p>
+            <h3 class="speaker-title">Korea Advanced Institute of Science and Technology (KAIST)</h3>
+            <p class="speaker-abstract">
+              Dr. Gun-Yeal Lee is an assistant professor in the School of Electrical Engineering at KAIST,
+              starting September 2026. Previously, he was a postdoctoral researcher at Stanford University,
+              where he worked with Professors Gordon Wetzstein and Mark Brongersma. He earned his B.S. and
+              Ph.D. from Seoul National University, where he conducted his doctoral research under the
+              guidance of the late Professor Byoungho Lee. His research lies at the intersection of
+              nanophotonics, optical systems engineering, and physics-informed machine learning. He develops
+              photonic devices and optical systems for applications including spatial computing and quantum
+              computing. His broader goal is to use light to create new interfaces between humans,
+              computers, and physical systems.
+            </p>
           </div>
         </div>
         <div class="speaker-profile" style="width: 100%">
-          <img class="speaker-photo" style="aspect-ratio: 1" src="/assets/img/events/tbd.svg" alt="TBD" loading="lazy"
-            decoding="async">
+          <img class="speaker-photo haofeng-hu-portrait" src="/assets/img/events/workshop_26Dec/speakers/haofeng-hu.jpg" alt="Haofeng Hu"
+            loading="lazy" decoding="async">
           <div class="speaker-content">
             <h2 class="speaker-name">Haofeng Hu</h2>
             <h3 class="speaker-title">Tianjin University</h3>
-            <p class="speaker-abstract">TBD</p>
-          </div>
-        </div>
-        <div class="speaker-profile" style="width: 100%">
-          <img class="speaker-photo" style="aspect-ratio: 1" src="/assets/img/events/tbd.svg" alt="TBD" loading="lazy"
-            decoding="async">
-          <div class="speaker-content">
-            <h2 class="speaker-name">TBD</h2>
-            <h3 class="speaker-title">TBD</h3>
-            <p class="speaker-abstract">TBD</p>
+            <p class="speaker-abstract">
+              Dr. Haofeng Hu received his Ph.D. in Optical Engineering from Nankai University (China) in
+              2011, and he is currently a professor at Tianjin University and serves as the Chair of the
+              Department of Marine Technology. His research activities are focused on polarimetric imaging
+              and ocean optics. He has published more than 90 peer-reviewed papers.
+            </p>
           </div>
         </div>
       </div>
@@ -919,39 +1015,102 @@ layout: custom
           <summary class="material-summary">Quest for High-performance XR Displays: Toward Greater Comfort and
             Efficiency <span class="material-speaker"> - Hong Hua</span></summary>
           <div class="material-content">
-            <p>TBD</p>
-          </div>
-        </details>
-        <details class="material-detail">
-          <summary class="material-summary">Computer-Generated Holography Techniques for Three-Dimensional Display <span
-              class="material-speaker"> - Liangcai Cao</span></summary>
-          <div class="material-content">
-            <p>TBD</p>
+            <p>
+              Over the past two decades, the industry has invested billions of dollars in developing
+              extended reality (XR) technologies—systems that aim to create seamless interfaces between the
+              digital world, humans, and the physical world, enabling us to merge perception, computation,
+              and interaction in entirely new ways. A key enabler of XR technologies is the wearable XR
+              display—a see-through display for augmented reality (AR) applications or an immersive display
+              for virtual reality (VR) experiences. Optical technologies play a critical role in advancing
+              XR displays. In this talk, I will review our work in developing high-performance XR displays
+              for improved visual comfort and efficiency.
+            </p>
           </div>
         </details>
         <details class="material-detail">
           <summary class="material-summary">Super-Resolution Fluorescence Polarization and Anisotropy Structured
             Illumination Microscopy <span class="material-speaker"> - Peng Xi</span></summary>
           <div class="material-content">
-            <p>TBD</p>
+            <p>
+              This report presents two recent research advances from our work: 1) Utilizing
+              polarization-structured illumination microscopy (Polar-SIM) technology, we can extract
+              information on the molecular arrangement within organelles, such as actin-myosin dynamic
+              interactions and the spatial organization between actin and spectrin in neuronal axons. 2)
+              Furthermore, we developed fluorescence anisotropy SIM (FA-SIM), which significantly enhances
+              the spatiotemporal resolution of fluorescence anisotropy (FA) measurements. Live-cell dynamic
+              imaging with FA-SIM has revealed dynamic changes in macromolecular crowding levels within
+              organelles at super-resolution.
+            </p>
           </div>
         </details>
         <details class="material-detail">
-          <summary class="material-summary">TBD <span class="material-speaker"> - Gun-Yeal Lee</span></summary>
+          <summary class="material-summary">Computer-Generated Holography Techniques for Three-Dimensional Display <span
+              class="material-speaker"> - Liangcai Cao</span></summary>
           <div class="material-content">
-            <p>TBD</p>
+            <p>
+              Computer-generated holography (CGH) encodes full depth cues into a phase-only hologram
+              reconstructed via a spatial light modulator, offering an effective pathway for 3D display. In
+              solving the inverse problem of hologram generation, classical iterative algorithms yield high
+              quality but are slow and speckle-prone, while non-iterative methods trade quality for speed.
+              We present a series of learning-based CGH methods. BERDNet achieves high-quality generation in
+              0.11 s via a speckle-free bidirectional error diffusion dataset. Holo-Encoder removes the
+              dataset quality ceiling by embedding a Fresnel diffraction model into the training loss,
+              producing speckle-free 4K holograms at high speed. 4K-DMDNet further improves fidelity through
+              sub-pixel convolution and frequency-domain oversampling. SFO-solver encodes propagation
+              distance as a network input with a physics-constrained Spatial and Fourier neural Operator,
+              enabling continuous depth adjustment over 30 mm within a single model. These methods have been
+              further extended to holographic communication, contactless interaction, AR lightguide imaging,
+              and 2D-to-3D display.
+            </p>
           </div>
         </details>
         <details class="material-detail">
-          <summary class="material-summary">TBD <span class="material-speaker"> - Haofeng Hu</span></summary>
+          <summary class="material-summary">Nanophotonics and AI for Next Generation Display, Imaging, and Computing
+            Systems <span class="material-speaker"> - Gun-Yeal Lee</span></summary>
           <div class="material-content">
-            <p>TBD</p>
+            <p>
+              Advances in optics and photonics are driving innovations in imaging and display technologies,
+              but conventional optical elements remain limited by their bulky form factors and restricted
+              flexibility in controlling light. Metasurfaces, ultra-thin arrays of subwavelength
+              nanostructures, provide unprecedented control over the phase, amplitude, polarization, and
+              spectrum of light, making them compelling building blocks for miniaturized optics. Yet a
+              better optical element alone does not guarantee a better system; in practice, system
+              performance depends on interactions among optical elements and is often constrained by
+              fabrication imperfections and discrepancies between simulated and real-world behavior. In
+              conventional design pipelines, devices, systems, and algorithms are often designed separately
+              and in sequence, making these interdependencies difficult to address and resulting in
+              insufficient system performance. In this talk, I will present a research approach that
+              combines nanophotonics, optical systems engineering, and physics-informed machine learning to
+              enable the co-design of devices, systems, and algorithms for diverse applications including
+              imaging, displays, and computing. A central theme is how the physical response of nanophotonic
+              devices and the capabilities of computational algorithms can inform one another to achieve
+              system-level performance goals. I will discuss the principles, design, and fabrication of
+              metasurface optical elements, along with their integration into optical systems for both
+              miniaturization and enhanced functionality. A recent project on 3D holographic augmented
+              reality (AR) displays will illustrate this approach, showing how inverse-designed metasurface
+              waveguides, coupled with AI-driven hologram algorithms, enable full-color, 3D optical
+              see-through AR displays in a compact form factor. Similarly, our recent work on neural phase
+              microscopy integrates nanophotonic devices with physics-informed machine learning to enable
+              high-resolution, high-speed quantitative phase imaging using a single chip. These efforts
+              advance a broader vision in which optical hardware and computational algorithms are developed
+              together, translating nanoscale control of light into new capabilities for next-generation
+              optical technologies.
+            </p>
           </div>
         </details>
         <details class="material-detail">
-          <summary class="material-summary">TBD <span class="material-speaker"> - TBD</span></summary>
+          <summary class="material-summary">Polarimetric Underwater Imaging and Its Applications <span
+              class="material-speaker"> - Haofeng Hu</span></summary>
           <div class="material-content">
-            <p>TBD</p>
+            <p>
+              The underwater imaging could be severely degraded by the particles in the water due to the
+              backscatter veiling and signal attenuation. The polarimetric image recovery method is one of
+              the most effective ways to enhance the quality of underwater imaging. We develop several
+              methods, including circular underwater polarization imaging, learning-based underwater
+              polarimetric imaging, 3D underwater polarimetric imaging, etc., to improve the ability of
+              polarimetric imaging in turbid water. We have developed underwater polarization cameras and
+              applied them across multiple fields related to underwater detection.
+            </p>
           </div>
         </details>
       </div>
@@ -966,8 +1125,32 @@ layout: custom
       <p class="foot-title "><b>Acknowledgement: </b></p>
 
       <div class="logos-container">
-        <a href="https://www.hku.hk" target="_blank">
-          <img src="/assets/img/logos/HKU.png" alt="The University of Hong Kong" loading="lazy" decoding="async">
+        <a href="https://www.hku.hk" target="_blank" rel="noopener">
+          <img src="/assets/img/events/workshop_26Dec/logos/hku.png" alt="The University of Hong Kong" loading="lazy"
+            decoding="async">
+        </a>
+        <a href="https://www.arizona.edu/" target="_blank" rel="noopener">
+          <img src="/assets/img/events/workshop_26Dec/logos/arizona.png" alt="The University of Arizona" loading="lazy"
+            decoding="async">
+        </a>
+        <a href="https://english.pku.edu.cn/" target="_blank" rel="noopener">
+          <img src="/assets/img/events/workshop_26Dec/logos/pku.png" alt="Peking University" loading="lazy"
+            decoding="async">
+        </a>
+        <a href="https://www.tsinghua.edu.cn/en/" target="_blank" rel="noopener">
+          <img src="/assets/img/events/workshop_26Dec/logos/tsinghua.png" alt="Tsinghua University" loading="lazy"
+            decoding="async">
+        </a>
+        <a href="https://www.kaist.ac.kr/en/" target="_blank" rel="noopener">
+          <img src="/assets/img/events/workshop_26Dec/logos/kaist.png" alt="KAIST" loading="lazy" decoding="async">
+        </a>
+        <a href="https://en.tju.edu.cn/" target="_blank" rel="noopener">
+          <img src="/assets/img/events/workshop_26Dec/logos/tianjin.png" alt="Tianjin University" loading="lazy"
+            decoding="async">
+        </a>
+        <a href="https://www.polyu.edu.hk/" target="_blank" rel="noopener">
+          <img src="/assets/img/events/workshop_26Dec/logos/polyu.png" alt="The Hong Kong Polytechnic University"
+            loading="lazy" decoding="async">
         </a>
       </div>
     </footer>
