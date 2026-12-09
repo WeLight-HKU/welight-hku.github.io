@@ -774,10 +774,10 @@ layout: custom
 
     <script>
       const sessions = [
-        { title: "Thursday, 17 December (HKT)", speaker: "MC: Prof. Yifan (Evan) Peng, The University of Hong Kong", showTime: false },
+        { title: "Thursday, 17 December (HKT)", speaker: "MC: Yifan (Evan) Peng, The University of Hong Kong", showTime: false },
         { title: "Check-in", duration: 15, showTime: true },
         { title: "Session 1", showTime: false },
-        { title: "Opening Remarks", duration: 5, speaker: "Prof. Yifan (Evan) Peng, The University of Hong Kong", showTime: true },
+        { title: "Opening Remarks", duration: 5, speaker: "Yifan (Evan) Peng, The University of Hong Kong", showTime: true },
         { title: "Quest for High-performance XR Displays: Toward Greater Comfort and Efficiency", duration: 25, speaker: "Keynote: Hong Hua, The University of Arizona", showTime: true },
         { title: "Super-Resolution Fluorescence Polarization and Anisotropy Structured Illumination Microscopy", duration: 15, speaker: "Invited Talk: Peng Xi, Peking University", showTime: true },
         { title: "Computer-Generated Holography Techniques for Three-Dimensional Display", duration: 15, speaker: "Invited Talk: Liangcai Cao, Tsinghua University", showTime: true },
@@ -786,7 +786,7 @@ layout: custom
         { title: "Nanophotonics and AI for Next Generation Display, Imaging, and Computing Systems", duration: 15, speaker: "Invited Talk: Gun-Yeal Lee, KAIST", showTime: true },
         { title: "Polarimetric Underwater Imaging and Its Applications", duration: 10, speaker: "Invited Talk: Haofeng Hu, Tianjin University", showTime: true },
         { title: "Lab Pitch", duration: 10, speaker: "Computational Imaging &amp; Mixed Representation Laboratory", showTime: true },
-        { title: "Panel Discussion", duration: 35, speaker: "All speakers and guests: Prof. David J. Brady, Prof. Nicholas X. Fang, Prof. Kaiwei Wang, Prof. Puxiang Lai", showTime: true },
+        { title: "Panel Discussion", duration: 35, speaker: "All speakers and guests", showTime: true },
         { title: "Closing Remarks", duration: 5, showTime: true },
       ];
 
@@ -849,12 +849,12 @@ layout: custom
       document.addEventListener('DOMContentLoaded', function () {
         var navbar = document.getElementById('navbar');
         if (navbar) {
-          var sectionIds = ['Schedule', 'Guests', 'Speakers', 'Seminar Materials'];
+          var sectionIds = ['Schedule', 'Speakers', 'Seminar Materials'];
 
           sectionIds.forEach(function (id) {
             var newLink = document.createElement('a');
             newLink.href = '#' + id;
-            newLink.textContent = id;
+            newLink.textContent = document.getElementById(id).querySelector('h2').textContent;
 
             newLink.addEventListener('click', function (event) {
               event.preventDefault();
@@ -873,50 +873,8 @@ layout: custom
     </script>
 
 
-    <section id="Guests">
-      <h2 class="text-4xl font-bold mb-5">Guests</h2>
-      <div class="speaker-container">
-        <div class="speaker-profile" style="width: 100%">
-          <div class="speaker-content">
-            <h2 class="speaker-name">Prof. David J. Brady</h2>
-            <h3 class="speaker-title">The University of Hong Kong</h3>
-            <!-- <p class="speaker-abstract">
-              TBD
-            </p> -->
-          </div>
-        </div>
-        <div class="speaker-profile" style="width: 100%">
-          <div class="speaker-content">
-            <h2 class="speaker-name">Prof. Nicholas X. Fang</h2>
-            <h3 class="speaker-title">The University of Hong Kong</h3>
-            <!-- <p class="speaker-abstract">
-              TBD
-            </p> -->
-          </div>
-        </div>
-        <div class="speaker-profile" style="width: 100%">
-          <div class="speaker-content">
-            <h2 class="speaker-name">Prof. Kaiwei Wang</h2>
-            <h3 class="speaker-title">Zhejiang University</h3>
-            <!-- <p class="speaker-abstract">
-              TBD
-            </p> -->
-          </div>
-        </div>
-        <div class="speaker-profile" style="width: 100%">
-          <div class="speaker-content">
-            <h2 class="speaker-name">Prof. Puxiang Lai</h2>
-            <h3 class="speaker-title">The Hong Kong Polytechnic University</h3>
-            <!-- <p class="speaker-abstract">
-              TBD
-            </p> -->
-          </div>
-        </div>
-      </div>
-    </section>
-
     <section id="Speakers">
-      <h2 class="text-4xl font-bold mb-5">Speakers</h2>
+      <h2 class="text-4xl font-bold mb-5">Speaks &amp; Guests</h2>
       <div class="speaker-container">
         <div class="speaker-profile" style="width: 100%">
           <img class="speaker-photo hong-hua-portrait" src="/assets/img/events/workshop_26Dec/speakers/hong-hua.webp"
@@ -1003,6 +961,42 @@ layout: custom
               Department of Marine Technology. His research activities are focused on polarimetric imaging
               and ocean optics. He has published more than 90 peer-reviewed papers.
             </p>
+          </div>
+        </div>
+        <div id="Guests" class="speaker-profile guest-profile" style="width: 100%">
+          <img class="speaker-photo" src="/assets/img/events/tbd.svg" alt="David J. Brady — TBD"
+            loading="lazy" decoding="async">
+          <div class="speaker-content">
+            <h2 class="speaker-name">David J. Brady</h2>
+            <h3 class="speaker-title">The University of Hong Kong</h3>
+            <p class="speaker-abstract">TBD</p>
+          </div>
+        </div>
+        <div class="speaker-profile guest-profile" style="width: 100%">
+          <img class="speaker-photo" src="/assets/img/events/tbd.svg" alt="Nicholas X. Fang — TBD"
+            loading="lazy" decoding="async">
+          <div class="speaker-content">
+            <h2 class="speaker-name">Nicholas X. Fang</h2>
+            <h3 class="speaker-title">The University of Hong Kong</h3>
+            <p class="speaker-abstract">TBD</p>
+          </div>
+        </div>
+        <div class="speaker-profile guest-profile" style="width: 100%">
+          <img class="speaker-photo" src="/assets/img/events/tbd.svg" alt="Kaiwei Wang — TBD"
+            loading="lazy" decoding="async">
+          <div class="speaker-content">
+            <h2 class="speaker-name">Kaiwei Wang</h2>
+            <h3 class="speaker-title">Zhejiang University</h3>
+            <p class="speaker-abstract">TBD</p>
+          </div>
+        </div>
+        <div class="speaker-profile guest-profile" style="width: 100%">
+          <img class="speaker-photo" src="/assets/img/events/tbd.svg" alt="Puxiang Lai — TBD"
+            loading="lazy" decoding="async">
+          <div class="speaker-content">
+            <h2 class="speaker-name">Puxiang Lai</h2>
+            <h3 class="speaker-title">The Hong Kong Polytechnic University</h3>
+            <p class="speaker-abstract">TBD</p>
           </div>
         </div>
       </div>
@@ -1145,12 +1139,12 @@ layout: custom
         <a href="https://www.kaist.ac.kr/en/" target="_blank" rel="noopener">
           <img src="/assets/img/events/workshop_26Dec/logos/kaist.png" alt="KAIST" loading="lazy" decoding="async">
         </a>
-        <a href="https://en.tju.edu.cn/" target="_blank" rel="noopener">
-          <img src="/assets/img/events/workshop_26Dec/logos/tianjin.png" alt="Tianjin University" loading="lazy"
-            decoding="async">
-        </a>
         <a href="https://www.zju.edu.cn/english/" target="_blank" rel="noopener">
           <img src="/assets/img/events/workshop_26Dec/logos/ZJU.png" alt="Zhejiang University" loading="lazy"
+            decoding="async">
+        </a>
+        <a href="https://en.tju.edu.cn/" target="_blank" rel="noopener">
+          <img src="/assets/img/events/workshop_26Dec/logos/tianjin.png" alt="Tianjin University" loading="lazy"
             decoding="async">
         </a>
         <a href="https://www.polyu.edu.hk/" target="_blank" rel="noopener">
