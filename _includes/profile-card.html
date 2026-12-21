@@ -1,0 +1,8 @@
+<div class="profile-item">
+    {% if include.profile.image %}
+        <img src="{{ '/assets/img/' | append: include.profile.image | relative_url }}" alt="Profile Image" class="profile-img">
+    {% endif %}
+    <div class="profile-info">
+        {{ include.profile.more_info | markdownify }}
+    </div>
+</div>

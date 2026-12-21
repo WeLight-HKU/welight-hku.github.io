@@ -21,12 +21,12 @@ profiles:
   - align: 
     image: Wolfgang.jpg
     content: 
-    category: PI
+    category: Honorary Professor
     Details: false
     image_circular: false # crops the image to make it circular
     more_info: >
       <a href="https://vccimaging.org/People/heidriw/" style="font-size: larger; font-weight: bold;">Wolfgang Heidrich</a><br>
-      HKU Visiting Professor <br>
+      Honorary Professor <br>
 
 
 
@@ -110,7 +110,7 @@ profiles:
     image_circular: false # crops the image to make it circular
     more_info: >
       <a href="https://lagrangeli.github.io/" style="font-size: larger; font-weight: bold;">Zhenyang Li</a><br>
-      Vision (3D) & Graphics (Rendering) & VRAR<br>
+      Vision (3D) & Graphics (Rendering) & VRAR, Generative Models<br>
       lizy23@connect.hku.hk
 
   - align: 
@@ -167,7 +167,7 @@ profiles:
     image_circular: false # crops the image to make it circular
     more_info: >
       <a href="https://liliao20.github.io/" style="font-size: larger; font-weight: bold;">Li Liao</a><br>
-      Computational Optics<br>
+      Computational Optics, Graphics, Scientific Simulation<br>
       liliao24@connect.hku.hk
 
   - align:
@@ -295,35 +295,35 @@ profiles:
     more_info: >
       <a href="https://www.linkedin.com/in/华义-张-522463418?utm_source=share_via&utm_content=profile&utm_medium=member_android" style="font-size: larger; font-weight: bold;">Huayi Zhang</a><br>
       Visiting Student<br>
-      Computational holography, Optics<br>
-      3230105273@zju.edu.cn
+      Computational holography, Optics
+    # 3230105273@zju.edu.cn
 
 
-  - align: 
-    image: 
-    content: 
-    Details: false
-    category: Alumni
-    image_circular: false # crops the image to make it circular
-    more_info: >
-    
-      <span style="font-size: larger; font-weight: bold;">Ziteng Zhang</span><br>
-      Master's Graduate<br>
-
-
-  - align: 
-    image: 
-    content: 
-    Details: false
-    category: Alumni
-    image_circular: false # crops the image to make it circular
-    more_info: >
-    
-      <span style="font-size: larger; font-weight: bold;">Jiaqi li</span><br>
-      Master's Graduate<br>
-
-
-
+#   - align:
+#     image:
+#     content:
+#     Details: false
+#     category: Alumni
+#     image_circular: false # crops the image to make it circular
+#     more_info: >
+#
+#       <span style="font-size: larger; font-weight: bold;">Ziteng Zhang</span><br>
+#       Master's Graduate<br>
+#
+#
+#   - align:
+#     image:
+#     content:
+#     Details: false
+#     category: Alumni
+#     image_circular: false # crops the image to make it circular
+#     more_info: >
+#
+#       <span style="font-size: larger; font-weight: bold;">Jiaqi li</span><br>
+#       Master's Graduate<br>
+#
+#
+#
   - align:
     image: 
     content: 
@@ -333,8 +333,8 @@ profiles:
     more_info: >
       <a href="https://sj-lin.top/" style="font-size: larger; font-weight: bold;">Shijie Lin</a> <br>
       PhD Graduate (Co-supervised) <br>
-      Event-based Vision, Robotics, Computational Imaging<br>
-      lsj2048@connect.hku.hk
+      Event-based Vision, Robotics, Computational Imaging
+    # lsj2048@connect.hku.hk
 
 
   - align: 
@@ -346,8 +346,8 @@ profiles:
     more_info: >
       <a href="https://www.linkedin.com/in/jialin-liang-3352b8351/" style="font-size: larger; font-weight: bold;">Jialin Liang</a><br>
       Visiting Student<br>
-      Computer graphics/rendering, Computer vision<br>
-      1806949407liang@gmail.com
+      Computer graphics/rendering, Computer vision
+    # 1806949407liang@gmail.com
 
   - align: 
     image: 
@@ -358,8 +358,8 @@ profiles:
     more_info: >
       <a href="https://github.com/haoming-Yu" style="font-size: larger; font-weight: bold;">Haoming Yu</a><br>
       Visiting Student<br>
-      3D/4D Reconstruction, SLAM<br>
-      haoming_yu@zju.edu.cn
+      3D/4D Reconstruction, SLAM
+    # haoming_yu@zju.edu.cn
 
 
 
@@ -372,8 +372,8 @@ profiles:
     more_info: >
       <a href="https://www.linkedin.com/in/yeming-yao-119755353" style="font-size: larger; font-weight: bold;">Yeming Yao</a><br>
       Research Intern<br>
-      3D Reconstruction<br>
-      yaoym@connect.hku.hk
+      3D Reconstruction
+    # yaoym@connect.hku.hk
 
 
   - align: 
@@ -386,8 +386,8 @@ profiles:
     
       <a href="https://jkxing.github.io/academic/" style="font-size: larger; font-weight: bold;">Jiankai Xing</a><br>
       Visiting Research Student<br>
-      Rendering & Inverse Rendering<br>
-      xjk21@mails.tsinghua.edu.cn
+      Rendering & Inverse Rendering
+    # xjk21@mails.tsinghua.edu.cn
 
 
   - align: 
@@ -427,87 +427,87 @@ profiles:
       Rendering, Computer Graphics<br>
       Now at Tsinghua University
 
-  - align: 
-    image: 
-    content: 
-    Details: false
-    category: Alumni
-    image_circular: false # crops the image to make it circular
-    more_info: >
-      <span style="font-size: larger; font-weight: bold;">Zhuoqi Li</span><br>
-      Master's Graduate<br>
-
-  - align: 
-    image: 
-    content: 
-    Details: false
-    category: Alumni
-    image_circular: false # crops the image to make it circular
-    more_info: >
-      <span style="font-size: larger; font-weight: bold;">Kaifeng Lin</span><br>
-      Master's Graduate<br>
-
-  - align: 
-    image: 
-    content: 
-    Details: false
-    category: Alumni
-    image_circular: false # crops the image to make it circular
-    more_info: >
-      <span style="font-size: larger; font-weight: bold;">Jingyi Guo</span><br>
-      Master's Graduate<br>
-
-  - align: 
-    image: 
-    content: 
-    Details: false
-    category: Alumni
-    image_circular: false # crops the image to make it circular
-    more_info: >
-      <span style="font-size: larger; font-weight: bold;">Shuang Wei</span><br>
-      Master's Graduate<br>
-
-  - align: 
-    image: 
-    content: 
-    Details: false
-    category: Alumni
-    image_circular: false # crops the image to make it circular
-    more_info: >
-      <span style="font-size: larger; font-weight: bold;">Yuyang Guo</span><br>
-      Master's Graduate<br>
-
-
-  - align: 
-    image: 
-    content: 
-    Details: false
-    category: Alumni
-    image_circular: false # crops the image to make it circular
-    more_info: >
-      <span style="font-size: larger; font-weight: bold;">Xintao Sun</span><br>
-      Master's Graduate<br>
-  
-  - align: 
-    image: 
-    content: 
-    Details: false
-    category: Alumni
-    image_circular: false # crops the image to make it circular
-    more_info: >
-      <span style="font-size: larger; font-weight: bold;">Zhiqi Yu</span><br>
-      Master's Graduate<br>
-
-  - align: 
-    image: 
-    content: 
-    Details: false
-    category: Alumni
-    image_circular: false # crops the image to make it circular
-    more_info: >
-      <span style="font-size: larger; font-weight: bold;">Wenzhe Peng</span><br>
-      Master's Graduate<br>
-
+#   - align:
+#     image:
+#     content:
+#     Details: false
+#     category: Alumni
+#     image_circular: false # crops the image to make it circular
+#     more_info: >
+#       <span style="font-size: larger; font-weight: bold;">Zhuoqi Li</span><br>
+#       Master's Graduate<br>
+#
+#   - align:
+#     image:
+#     content:
+#     Details: false
+#     category: Alumni
+#     image_circular: false # crops the image to make it circular
+#     more_info: >
+#       <span style="font-size: larger; font-weight: bold;">Kaifeng Lin</span><br>
+#       Master's Graduate<br>
+#
+#   - align:
+#     image:
+#     content:
+#     Details: false
+#     category: Alumni
+#     image_circular: false # crops the image to make it circular
+#     more_info: >
+#       <span style="font-size: larger; font-weight: bold;">Jingyi Guo</span><br>
+#       Master's Graduate<br>
+#
+#   - align:
+#     image:
+#     content:
+#     Details: false
+#     category: Alumni
+#     image_circular: false # crops the image to make it circular
+#     more_info: >
+#       <span style="font-size: larger; font-weight: bold;">Shuang Wei</span><br>
+#       Master's Graduate<br>
+#
+#   - align:
+#     image:
+#     content:
+#     Details: false
+#     category: Alumni
+#     image_circular: false # crops the image to make it circular
+#     more_info: >
+#       <span style="font-size: larger; font-weight: bold;">Yuyang Guo</span><br>
+#       Master's Graduate<br>
+#
+#
+#   - align:
+#     image:
+#     content:
+#     Details: false
+#     category: Alumni
+#     image_circular: false # crops the image to make it circular
+#     more_info: >
+#       <span style="font-size: larger; font-weight: bold;">Xintao Sun</span><br>
+#       Master's Graduate<br>
+#
+#   - align:
+#     image:
+#     content:
+#     Details: false
+#     category: Alumni
+#     image_circular: false # crops the image to make it circular
+#     more_info: >
+#       <span style="font-size: larger; font-weight: bold;">Zhiqi Yu</span><br>
+#       Master's Graduate<br>
+#
+#   - align:
+#     image:
+#     content:
+#     Details: false
+#     category: Alumni
+#     image_circular: false # crops the image to make it circular
+#     more_info: >
+#       <span style="font-size: larger; font-weight: bold;">Wenzhe Peng</span><br>
+#       Master's Graduate<br>
+#
   - align: 
     image:
     content: 

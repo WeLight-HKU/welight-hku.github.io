@@ -7,7 +7,25 @@ layout: page
     <article>
         {% if page.profiles %}
             {% assign profiles_by_category = page.profiles | group_by: 'category' %}
+            {% assign featured_categories = 'PI|Honorary Professor' | split: '|' %}
+            <div class="featured-profile-categories">
+                {% for category in featured_categories %}
+                    {% assign featured_profiles = page.profiles | where: 'category', category %}
+                    {% if featured_profiles.size > 0 %}
+                        <section>
+                            <h2 class="pro_category">{{ category }}</h2>
+                            <hr>
+                            <div class="profiles-grid">
+                                {% for profile in featured_profiles %}
+                                    {% include profile-card.html profile=profile %}
+                                {% endfor %}
+                            </div>
+                        </section>
+                    {% endif %}
+                {% endfor %}
+            </div>
             {% for category_group in profiles_by_category %}
+                {% unless featured_categories contains category_group.name %}
                 <h2 class="pro_category">{{ category_group.name }}</h2>
                 {% assign details_found = false %}
                 {% for profile in category_group.items %}
@@ -43,19 +61,13 @@ layout: page
                             <div class="profiles-grid">
                             {% assign details_found = true %}
                         {% endif %}
-                        <div class="profile-item">
-                            {% if profile.image %}
-                                <img src="/assets/img/{{ profile.image }}" alt="Profile Image" class="profile-img">
-                            {% endif %}
-                            <div class="profile-info">
-                                {{ profile.more_info | markdownify }}
-                            </div>
-                        </div>
+                        {% include profile-card.html profile=profile %}
                     {% endif %}
                 {% endfor %}
                 {% if details_found %}
                     </div> 
                 {% endif %}
+                {% endunless %}
             {% endfor %}
         {% endif %}
     </article>
