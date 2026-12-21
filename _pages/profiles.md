@@ -517,7 +517,7 @@ profiles:
     more_info: >
       <span style="font-size: larger; font-weight: bold;">Enoch Chan</span><br>
       Summer Research Intern<br>
-      Now at Cambrdige University
+      Now at Cambridge University
 
 
   - align: 
