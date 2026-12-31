@@ -2,7 +2,7 @@
 :root {
   --w27-light: #a6c700;
   --w27-dark: #d8e864;
-  --w27-banner: url("/assets/img/haris-besic-XJwd8Xd6bVY-unsplash.jpg");
+  --w27-banner: url("/assets/img/bg_35.jpg");
   --w27-position: 44;
   /* fixed anchors the photo to the viewport, absolute follows the banner. */
   --w27-attachment: fixed;
