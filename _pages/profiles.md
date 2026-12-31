@@ -238,6 +238,19 @@ profiles:
       lingyu.tang@connect.hku.hk
 
 
+# MPhil
+  - align:
+    image: Yeming.jpg
+    content:
+    Details: false
+    category: MPhil
+    image_circular: false
+    more_info: >
+      <a href="https://www.linkedin.com/in/yeming-yao-119755353" style="font-size: larger; font-weight: bold;">Yeming Yao</a><br>
+      3D Reconstruction<br>
+      yaoym@connect.hku.hk
+
+
 # RA
 
 
@@ -360,20 +373,6 @@ profiles:
       Visiting Student<br>
       3D/4D Reconstruction, SLAM
     # haoming_yu@zju.edu.cn
-
-
-
-  - align: 
-    image: 
-    content: 
-    Details: false
-    category: Alumni
-    image_circular: false # crops the image to make it circular
-    more_info: >
-      <a href="https://www.linkedin.com/in/yeming-yao-119755353" style="font-size: larger; font-weight: bold;">Yeming Yao</a><br>
-      Research Intern<br>
-      3D Reconstruction
-    # yaoym@connect.hku.hk
 
 
   - align: 

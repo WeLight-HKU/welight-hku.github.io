@@ -6,5 +6,5 @@ document.addEventListener("click", function(event) {
         return;
     }
 
-    toggleTheme(getStoredTheme());
+    toggleTheme(document.documentElement.dataset.theme);
 });

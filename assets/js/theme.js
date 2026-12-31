@@ -103,15 +103,5 @@ let transTheme = () => {
   }, 500);
 };
 
-let initTheme = (theme) => {
-  if (theme == null || theme == "null") {
-    const userPref = window.matchMedia;
-    if (userPref && userPref("(prefers-color-scheme: dark)").matches) {
-      theme = "dark";
-    }
-  }
-
-  setTheme(theme);
-};
-
-initTheme(getStoredTheme());
+// Older visits may have stored "null" when no theme was selected.
+setTheme(getStoredTheme() === "light" ? "light" : "dark");

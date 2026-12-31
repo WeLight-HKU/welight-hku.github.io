@@ -413,6 +413,8 @@ medium_zoom:
 # -----------------------------------------------------------------------------
 
 jekyll_get_json:
+  - data: home_caption
+    json: assets/img/home/caption.json
   - data: resume
     json: assets/json/resume.json # it can also be an url
 jsonresume:

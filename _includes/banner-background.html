@@ -1,0 +1,25 @@
+/* Keep the image inside the banner even when anchored to the viewport. */
+.conference-background {
+  clip-path: inset(0);
+  position: relative;
+  width: 100vw;
+  margin-left: -50vw;
+  left: 50%;
+}
+
+.conference-background::before {
+  content: "";
+  position: var(--{{ include.prefix }}-attachment);
+  pointer-events: none;
+  inset: 0;
+  /* Crop only when panning. The middle setting preserves the original size. */
+  /* Store slider values as numbers. CSS minification strips the unit from 0%. */
+  --position: calc(var(--{{ include.prefix }}-position) * 1%);
+  top: calc(50% - max(50%, var(--position)));
+  bottom: calc(min(50%, var(--position)) - 50%);
+  --shade: rgb(0 0 0 / calc(var(--{{ include.prefix }}-shade) * 1%));
+  background-image: linear-gradient(var(--shade), var(--shade)), var(--{{ include.prefix }}-banner);
+  background-size: cover;
+  background-position: center var(--position);
+  background-repeat: no-repeat;
+}

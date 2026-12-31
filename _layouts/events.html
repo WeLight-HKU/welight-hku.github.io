@@ -28,11 +28,11 @@ layout: default
         </a>
       </div> -->
 
-      <a href="/events/workshop_26Dec/" class="matrix-link">
+      <!-- <link rel="stylesheet" href="{{ '/assets/img/events/workshop_27Dec/theme.css' | relative_url | bust_file_cache }}">
+      <a href="/events/workshop_27Dec/" class="matrix-link workshop-27">
         <div class="matrix-content">
           <div class="matrix-image workshop-poster">
-            <img src="/assets/img/events/workshop_26Dec/poster.png?v=ff499fb8" alt="17 December 2026, 13:00–15:30 HKT, Inno Wing Two, The University of Hong Kong">
-            <!-- Coordinates follow the lens in the original 1774 × 887 artwork. -->
+            <img src="/assets/img/events/workshop_27Dec/poster.png" alt="17 December 2027, 13:00–15:40 HKT, Inno Wing Two, HKU (to be confirmed)">
             <svg class="lens-light" viewBox="0 0 1774 887" aria-hidden="true" focusable="false">
               <defs>
                 <path id="lens-rim" d="M993 754 C1068 403 1355 96 1721 49"/>
@@ -54,7 +54,6 @@ layout: default
                   <feGaussianBlur stdDeviation="5"/>
                 </filter>
               </defs>
-              <!-- Soften the two baked-in reflections before lighting the moving ones. -->
               <ellipse cx="1430" cy="150" rx="360" ry="85" transform="rotate(-29 1430 150)" fill="url(#lens-fade)" opacity=".84"/>
               <ellipse cx="1514" cy="420" rx="145" ry="53" transform="rotate(-28 1514 420)" fill="url(#lens-fade)"/>
               <g mask="url(#lens-window)" fill="none">
@@ -67,6 +66,20 @@ layout: default
                 <ellipse rx="38" ry="7" fill="#e0aaff" filter="url(#lens-soft)"/>
               </g>
             </svg>
+          </div>
+          <div class="text-block">
+            <div class="title-container">
+              <h1 class="h1_1 text-6xl font-bold mt-10 mb-5">Workshop on</h1>
+              <h2 class="h2_3 text-5xl font-bold">Frontiers of Image Science and Display Engineering 2027</h2>
+            </div>
+          </div>
+        </div>
+      </a> -->
+
+      <a href="/events/workshop_26Dec/" class="matrix-link">
+        <div class="matrix-content">
+          <div class="matrix-image">
+            <img src="/assets/img/events/workshop_26Dec/group.jpg" alt="Group photo at the December 2026 HKU workshop">
           </div>
           <div class="text-block">
             <div class="title-container">
@@ -298,6 +311,10 @@ layout: default
     }
   }
 
+  html .workshop-27 .h2_3 {
+    color: var(--w27-accent) !important;
+  }
+
   @media (max-width: 768px) {
     .h2_3 {
       font-size: 26px !important;
@@ -402,7 +419,9 @@ layout: default
       transition: opacity 350ms ease;
     }
 
-    .workshop-poster.is-lit .lens-light { opacity: 1; }
+    .workshop-poster.is-lit .lens-light {
+      opacity: 1;
+    }
 
     /* Confine both layers to the rim so the title and lens stay clear. */
     .workshop-poster::before,
@@ -430,12 +449,17 @@ layout: default
 
     .workshop-poster::after {
       background: radial-gradient(ellipse 70% 125% at var(--poster-x) var(--poster-y),
-        #d481ff, #a32aff 28%, #6513ee 52%, transparent 100%);
+          #d481ff, #a32aff 28%, #6513ee 52%, transparent 100%);
       mix-blend-mode: screen;
     }
 
-    .workshop-poster.is-lit::before { opacity: 0.85; }
-    .workshop-poster.is-lit::after { opacity: 1; }
+    .workshop-poster.is-lit::before {
+      opacity: 0.85;
+    }
+
+    .workshop-poster.is-lit::after {
+      opacity: 1;
+    }
   }
 
   .text-block {

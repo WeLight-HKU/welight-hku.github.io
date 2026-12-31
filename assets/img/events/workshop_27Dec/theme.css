@@ -1,0 +1,15 @@
+/* Workshop 2027 source. Open /events/workshop_27Dec/?edit on localhost to preview changes. */
+:root {
+  --w27-light: #a6c700;
+  --w27-dark: #d8e864;
+  --w27-banner: url("/assets/img/haris-besic-XJwd8Xd6bVY-unsplash.jpg");
+  --w27-position: 44;
+  /* fixed anchors the photo to the viewport, absolute follows the banner. */
+  --w27-attachment: fixed;
+  --w27-shade: 13;
+  --w27-accent: var(--w27-light);
+}
+
+:root[data-theme="dark"] {
+  --w27-accent: var(--w27-dark);
+}

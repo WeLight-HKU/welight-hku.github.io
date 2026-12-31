@@ -1,0 +1,265 @@
+<template id="{{ include.id }}-tools">
+  <style>
+    :host {
+      position: fixed; bottom: 16px; right: 16px; z-index: 1090;
+      font: 14px/1.5 system-ui, sans-serif; color: var(--global-text-color);
+      --surface: #fff; --control: #eef0f5; --muted: #565b6c; --border: #dddfe6;
+    }
+    :host([data-theme="dark"]) {
+      color-scheme: dark;
+      --surface: #22232a; --control: #393b45; --muted: #ced0dc; --border: #4d505c;
+    }
+    details {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
+      box-shadow: 0 6px 32px #13112d26; max-height: 90vh; overflow: auto;
+    }
+    summary { padding: 12px 16px; font-weight: 650; cursor: pointer; }
+    section { width: min(268px, calc(100vw - 68px)); padding: 0 16px 16px; }
+    label, .actions { display: flex; align-items: center; gap: 8px; margin: 10px 0; }
+    input, button { font: inherit; accent-color: var(--{{ include.prefix }}-accent); min-width: 0; }
+    .switches { display: flex; justify-content: space-between; }
+    .switches label { margin: 0; cursor: pointer; }
+    input[role=switch] {
+      appearance: none; width: 34px; height: 20px; margin: 0; padding: 3px;
+      background: #858995; border-radius: 12px; cursor: pointer;
+    }
+    input[role=switch]::before {
+      content: ""; display: block; width: 14px; height: 14px; border-radius: 50%; background: white;
+    }
+    input[role=switch]:checked { background: var(--{{ include.prefix }}-accent); }
+    input[role=switch]:checked::before { transform: translateX(14px); }
+    input[type=color] { width: 38px; height: 30px; padding: 0; cursor: pointer; }
+    input[type=text] { width: 76px; font-family: monospace; padding: 4px; }
+    input[type=text].line { flex: 1; font-family: inherit; }
+    input[type=range], input[type=file] { flex: 1; }
+    output { width: 38px; text-align: right; }
+    button { padding: 6px 10px; cursor: pointer; border: 0; border-radius: 6px; background: var(--control); color: inherit; }
+    .actions button { flex: 1; }
+    #save { background: var(--{{ include.prefix }}-accent); color: var(--surface); }
+    #hide { width: 100%; margin-bottom: 10px; font-size: 12px; }
+    #status { display: block; font-size: 12px; color: var(--muted); overflow-wrap: anywhere; }
+  </style>
+  <details open>
+    <summary>{{ include.title }} · 本地预览</summary>
+    <section>
+      <div class="switches">
+        <label><input type="checkbox" role="switch" id="dark-mode">暗色模式</label>
+        <label><input type="checkbox" role="switch" id="fixed">固定背景</label>
+      </div>
+      <label>浅色 <input type="color" id="light"><input type="text" aria-label="浅色 HEX" maxlength="7"><button type="button">预览</button></label>
+      <label>深色 <input type="color" id="dark"><input type="text" aria-label="深色 HEX" maxlength="7"><button type="button">预览</button></label>
+      {% if include.id == 'home' %}
+      <label>文字 <input type="color" id="caption"><input type="text" aria-label="横幅文字 HEX" maxlength="7"></label>
+      <label>首行 <input class="line" id="headline" type="text"></label>
+      <label>次行 <input class="line" id="tagline" type="text"></label>
+      {% endif %}
+      <label>横幅 <input type="file" id="photo" accept="image/jpeg,image/png,image/webp"></label>
+      <label>位置 <input type="range" id="position"><output></output></label>
+      <label>压暗 <input type="range" id="shade" max="90"><output></output></label>
+      <div class="actions"><button id="reset">重置预览</button><button id="save">保存到项目</button></div>
+      <button id="hide" aria-keyshortcuts="Escape">隐藏面板 · 按 Esc 或双击页面恢复</button>
+      <span id="status" role="status">试调不写入文件。保存时选项目下的 {{ include.folder }} 文件夹。</span>
+    </section>
+  </details>
+</template>
+<script>
+(() => {
+  if (!['localhost', '127.0.0.1', '[::1]'].includes(location.hostname)) return;
+  const params = new URLSearchParams(location.search);
+  const theme = params.get('theme');
+  const hasTheme = theme === 'light' || theme === 'dark';
+  if (!hasTheme && !params.has('edit')) return;
+  const root = document.documentElement;
+  let panel, darkMode;
+
+  // Preview each tab independently without changing the visitor's saved theme.
+  function previewTheme(mode) {
+    if (mode) root.dataset.theme = mode;
+    else delete root.dataset.theme;
+    const dark = mode === 'dark';
+    document.querySelectorAll('table').forEach(table => table.classList.toggle('table-dark', dark));
+    if (panel) {
+      panel.dataset.theme = mode || 'light';
+      darkMode.checked = dark;
+    }
+  }
+  const toggle = document.getElementById('light-toggle');
+  if (toggle) toggle.addEventListener('click', event => {
+    event.stopPropagation();
+    previewTheme(root.dataset.theme === 'dark' ? 'light' : 'dark');
+  });
+  if (hasTheme) previewTheme(theme);
+  if (!params.has('edit')) return;
+
+  const folder = '{{ include.folder }}';
+  const prefix = '--{{ include.prefix }}-';
+  panel = document.createElement('aside');
+  panel.id = '{{ include.id }}-preview';
+  const ui = panel.attachShadow({mode: 'open'});
+  ui.append(document.getElementById('{{ include.id }}-tools').content.cloneNode(true));
+  document.body.append(panel);
+  const find = id => ui.getElementById(id);
+  function read(key) {
+    const value = getComputedStyle(root).getPropertyValue(prefix + key).trim();
+    // Minified styles can use #rgb, while color inputs require #rrggbb.
+    return value.replace(/^#([a-f0-9])([a-f0-9])([a-f0-9])$/i, '#$1$1$2$2$3$3');
+  }
+  const set = (key, value) => root.style.setProperty(prefix + key, value);
+  const status = find('status');
+  const originalTheme = root.dataset.theme;
+  darkMode = find('dark-mode');
+  const colors = ['light', 'dark'];
+  const lines = {};
+  if (find('caption')) {
+    colors.push('caption');
+    for (const key of ['headline', 'tagline']) {
+      const line = document.getElementById('home-' + key);
+      lines[key] = line.textContent;
+      find(key).oninput = () => { line.textContent = find(key).value; };
+    }
+  }
+  const extensions = {'image/jpeg': 'jpg', 'image/png': 'png', 'image/webp': 'webp'};
+  let photo, previewURL, directory;
+
+  find('hide').onclick = () => { panel.hidden = true; };
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && !event.repeat) panel.hidden = !panel.hidden;
+  });
+  document.addEventListener('dblclick', () => {
+    if (!panel.hidden) return;
+    panel.hidden = false;
+    window.getSelection().removeAllRanges();
+  });
+
+  darkMode.onchange = () => previewTheme(darkMode.checked ? 'dark' : 'light');
+
+  for (const mode of colors) {
+    const picker = find(mode);
+    const hex = picker.nextElementSibling;
+    const preview = () => previewTheme(mode);
+    picker.oninput = () => {
+      if (mode !== 'caption') preview();
+      set(mode, picker.value);
+      hex.value = picker.value;
+    };
+    hex.oninput = () => {
+      if (/^#?[a-f0-9]{6}$/i.test(hex.value)) {
+        picker.value = '#' + hex.value.slice(-6);
+        picker.oninput();
+      }
+    };
+    hex.onchange = () => { hex.value = picker.value; };
+    if (hex.nextElementSibling) hex.nextElementSibling.onclick = preview;
+  }
+  const fixed = find('fixed');
+  fixed.onchange = () => set('attachment', fixed.checked ? 'fixed' : 'absolute');
+  for (const key of ['position', 'shade']) {
+    const slider = find(key);
+    slider.oninput = () => {
+      slider.nextElementSibling.value = slider.value + '%';
+      set(key, slider.value);
+    };
+  }
+
+  find('photo').onchange = async event => {
+    const file = event.target.files[0];
+    if (!file) return;
+    find('save').disabled = true;
+    const image = new Image();
+    image.src = URL.createObjectURL(file);
+    try {
+      await image.decode();
+      if (!extensions[file.type]) throw new Error();
+    } catch (error) {
+      if (file === find('photo').files[0]) {
+        status.textContent = '请选择有效的 JPG、PNG 或 WebP 图片，或重置预览。';
+      }
+      URL.revokeObjectURL(image.src);
+      return;
+    }
+    if (file !== find('photo').files[0]) return URL.revokeObjectURL(image.src);
+    if (previewURL) URL.revokeObjectURL(previewURL);
+    previewURL = image.src;
+    photo = file;
+    set('banner', 'url("' + previewURL + '")');
+    find('save').disabled = false;
+    status.textContent = '保存后会替换横幅。请选择源码下的 ' + folder + ' 文件夹。';
+  };
+
+  function reset() {
+    previewTheme(originalTheme);
+    root.style.removeProperty(prefix + 'attachment');
+    fixed.checked = read('attachment') === 'fixed';
+    find('save').disabled = false;
+    for (const key of colors.concat(['position', 'shade', 'banner'])) {
+      root.style.removeProperty(prefix + key);
+      if (key === 'banner') continue;
+      const field = find(key);
+      field.value = read(key);
+      field.nextElementSibling.value = field.type === 'range' ? field.value + '%' : field.value;
+    }
+    for (const key of Object.keys(lines)) {
+      find(key).value = lines[key];
+      find(key).oninput();
+    }
+    find('photo').value = '';
+    if (previewURL) URL.revokeObjectURL(previewURL);
+    photo = previewURL = null;
+  }
+  reset();
+  find('reset').onclick = () => {
+    reset();
+    status.textContent = '已恢复打开页面时的预览，项目文件未改变。';
+  };
+
+  async function write(handle, data) {
+    const stream = await handle.createWritable();
+    await stream.write(data);
+    await stream.close();
+  }
+
+  find('save').onclick = async () => {
+    if (!window.showDirectoryPicker) {
+      status.textContent = '请在电脑端 Chrome 或 Edge 打开本地预览以保存。';
+      return;
+    }
+    find('save').disabled = true;
+    try {
+      if (!directory) directory = await window.showDirectoryPicker({id: '{{ include.prefix }}', mode: 'readwrite'});
+      if (directory.name !== folder.split('/').pop()) throw new Error();
+      const theme = await directory.getFileHandle('theme.css');
+      const source = await (await theme.getFile()).text();
+      // Reject the minified _site copy, which lacks this source marker.
+      if (!source.includes('/* {{ include.title }} source.')) throw new Error();
+      let css = source;
+      const values = {};
+      for (const key of colors.concat(['position', 'shade', 'attachment'])) values[key] = read(key);
+      const file = photo;
+      const name = file && 'banner.' + extensions[file.type];
+      if (file) values.banner = 'url("/' + folder + '/' + name + '?v=' + Date.now() + '")';
+      for (const key of Object.keys(values)) {
+        const rule = new RegExp(prefix + key + ':[^;]+;');
+        if (!rule.test(css)) throw new Error();
+        css = css.replace(rule, prefix + key + ': ' + values[key] + ';');
+      }
+      if (find('caption')) {
+        const caption = await directory.getFileHandle('caption.json');
+        const previous = JSON.parse(await (await caption.getFile()).text());
+        const next = {headline: find('headline').value.trim(), tagline: find('tagline').value.trim()};
+        if (Object.keys(lines).some(key => previous[key] !== next[key])) {
+          await write(caption, JSON.stringify(next, null, 2) + '\n');
+        }
+      }
+      if (file) await write(await directory.getFileHandle(name, {create: true}), file);
+      if (css !== source) await write(theme, css);
+      status.textContent = '已写入 ' + folder + '。待 Jekyll 构建结束后刷新查看。';
+    } catch (error) {
+      directory = null;
+      status.textContent = error.name === 'AbortError' ? '已取消保存。' :
+        '保存失败。请选择项目源码下的 ' + folder + ' 文件夹并允许写入。';
+    } finally {
+      find('save').disabled = false;
+    }
+  };
+})();
+</script>
