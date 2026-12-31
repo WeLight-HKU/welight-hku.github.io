@@ -1,1 +1,1 @@
-document.addEventListener("click",function(e){const t=e.target;t instanceof Element&&t.closest("#light-toggle")&&toggleTheme(getStoredTheme())});
+document.addEventListener("click",function(e){const t=e.target;t instanceof Element&&t.closest("#light-toggle")&&toggleTheme(document.documentElement.dataset.theme)});
