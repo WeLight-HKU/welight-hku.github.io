@@ -1,1 +1,14 @@
-:root{--w27-light:#a6c700;--w27-dark:#d8e864;--w27-banner:url("/assets/img/bg_35.jpg");--w27-position:44;--w27-attachment:fixed;--w27-shade:13;--w27-accent:var(--w27-light)}:root[data-theme="dark"]{--w27-accent:var(--w27-dark)}
+:root {
+  --w27-light: #7f9801;
+  --w27-dark: #d8e864;
+  --w27-banner: url("/assets/img/bg_35.jpg");
+  --w27-position: 57;
+  /* fixed anchors the photo to the viewport, absolute follows the banner. */
+  --w27-attachment: fixed;
+  --w27-shade: 13;
+  --w27-accent: var(--w27-light);
+}
+
+:root[data-theme="dark"] {
+  --w27-accent: var(--w27-dark);
+}
