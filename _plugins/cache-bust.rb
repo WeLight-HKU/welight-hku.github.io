@@ -43,7 +43,11 @@ module Jekyll
         end
 
         def bust_css_cache(file_name)
-            CacheDigester.new(file_name: file_name, directory: 'assets/_sass').digest!
+            # Jekyll resets site.data on each rebuild. Read the Sass tree once per build.
+            site = @context.registers[:site]
+            site.data['main_css_url'] ||= CacheDigester.new(
+                file_name: file_name, directory: site.in_source_dir('_sass')
+            ).digest!
         end
     end
 end

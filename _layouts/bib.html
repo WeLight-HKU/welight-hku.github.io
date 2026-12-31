@@ -15,6 +15,10 @@
             {% if preview_extension == 'gif' -%}
               {%- assign video_path = optimized_preview_path | append: '.mp4' -%}
               {%- assign poster_path = optimized_preview_path | append: '-poster.webp' -%}
+              {%- assign preview_video = site.static_files | where: "path", video_path | first -%}
+              {%- assign preview_poster = site.static_files | where: "path", poster_path | first -%}
+            {% endif -%}
+            {% if preview_extension == 'gif' and preview_video and preview_poster -%}
               <video
                 class="publication-video-preview z-depth-1 rounded"
                 data-lazy-src="{{ video_path | relative_url }}"

@@ -2,21 +2,22 @@
 {%- if include.optimized_path -%}
   {%- assign optimized_480 = include.optimized_path | append: "-480.webp" -%}
   {%- assign optimized_800 = include.optimized_path | append: "-800.webp" -%}
+  {%- assign small_image = site.static_files | where: "path", optimized_480 | first -%}
+  {%- assign large_image = site.static_files | where: "path", optimized_800 | first -%}
   {%- assign optimized_sizes = include.sizes | default: "100vw" -%}
 {%- endif -%}
 
 <figure>
 
   <picture>
-    {% if include.optimized_path %}
+    {% comment %}Use the original if the responsive WebP set is incomplete.{% endcomment %}
+    {% if include.optimized_path and small_image and large_image %}
       <source
         type="image/webp"
         srcset="{{ optimized_480 | relative_url }} 480w, {{ optimized_800 | relative_url }} 800w"
         sizes="{{ optimized_sizes }}"
       />
-    {% endif %}
-
-    {% if site.imagemagick.enabled %}
+    {% elsif site.imagemagick.enabled and include.optimized_path == nil %}
     {% for i in site.imagemagick.widths -%}
       <source
         class="responsive-img-srcset"
@@ -42,7 +43,7 @@
       {% if include.alt %}alt="{{ include.alt }}"{% endif %}
       {% if include.title %}title="{{ include.title }}"{% endif %}
       {% if include.zoomable %}data-zoomable{% endif %}
-      onerror="this.onerror=null; $('.responsive-img-srcset').remove();"
+      onerror="this.onerror=null; this.parentElement.querySelectorAll('source').forEach(function(source){source.remove()})"
     />
   </picture>
 

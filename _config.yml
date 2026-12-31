@@ -256,6 +256,8 @@ sass:
 
 jekyll-minifier:
   exclude: ['robots.txt']
+  # Sass already compresses main.css. cssminify2 2.1.0 breaks var(--x) inside calc().
+  compress_css: false
   uglifier_args:
     harmony: true
 

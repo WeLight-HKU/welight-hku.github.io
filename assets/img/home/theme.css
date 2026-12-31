@@ -1,7 +1,9 @@
-/* Home source. Open /?edit on localhost to preview changes. */
+---
+# Home source. Open /?edit on localhost to edit site colors and the home banner.
+---
 :root {
-  --home-light: #a6c700;
-  --home-dark: #d8e864;
+  --home-light: var(--site-light);
+  --home-dark: var(--site-dark);
   --home-caption: #ffffff;
   --home-banner: url("/assets/img/bg_35.jpg");
   --home-position: 67;

@@ -229,11 +229,20 @@
       if (directory.name !== folder.split('/').pop()) throw new Error();
       const theme = await directory.getFileHandle('theme.css');
       const source = await (await theme.getFile()).text();
-      // Reject the minified _site copy, which lacks this source marker.
-      if (!source.includes('/* {{ include.title }} source.')) throw new Error();
+      // Jekyll strips front matter from _site even when CSS minification is disabled.
+      if (!source.includes('# {{ include.title }} source.')) throw new Error();
       let css = source;
       const values = {};
       for (const key of colors.concat(['position', 'shade', 'attachment'])) values[key] = read(key);
+      {% if include.id == 'home' %}
+      // Only the home editor inherits site colors. Each workshop stores its own palette.
+      for (const mode of ['light', 'dark']) {
+        const inherited = '--site-' + mode;
+        if (values[mode] === getComputedStyle(root).getPropertyValue(inherited).trim()) {
+          values[mode] = 'var(' + inherited + ')';
+        }
+      }
+      {% endif %}
       const file = photo;
       const name = file && 'banner.' + extensions[file.type];
       if (file) values.banner = 'url("/' + folder + '/' + name + '?v=' + Date.now() + '")';

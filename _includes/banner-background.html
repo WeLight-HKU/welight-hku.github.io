@@ -23,3 +23,8 @@
   background-position: center var(--position);
   background-repeat: no-repeat;
 }
+
+/* The site-wide theme transition must not reload the same background image. */
+html.transition .conference-background::before {
+  transition: none !important;
+}
